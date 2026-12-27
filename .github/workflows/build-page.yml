@@ -1,0 +1,20 @@
+name: build-page
+on:
+  push:
+    paths: ['.github/workflows/build-page.yml', 'src/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL --retry 5 https://raw.githubusercontent.com/hs6e11/brain-paints/main/index.html -o brain.html
+          python3 src/build.py
+          sha256sum -c src/sums.txt
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add index.html *.webp
+          git diff --cached --quiet || git commit -m "New platform version"
+          git push
