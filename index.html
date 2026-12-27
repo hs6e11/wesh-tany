@@ -19,7 +19,7 @@ img,svg{display:block;max-width:100%}a{color:inherit}bdi{direction:ltr;unicode-b
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{position:sticky;top:0;z-index:20;background:var(--sun)}
+header{position:sticky;top:0;z-index:20;background:var(--sun)}.crew{background:var(--ink);color:#fff}.crew .in{display:flex;align-items:center;gap:6px 22px;min-height:46px;font-size:15px}.crew span{margin-inline-end:auto}.crew a{font-weight:600;color:var(--sun);text-underline-offset:5px;padding:9px 0;white-space:nowrap}@media(max-width:480px){.crew span{display:none}.crew .in{justify-content:space-around}}
 header .in{display:flex;align-items:center;gap:22px;min-height:76px}
 .logo{font:400 36px/1 Rakkas,serif;text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:3px}
@@ -44,7 +44,7 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;padding:10p
 .room .ring{fill:none;stroke:transparent;stroke-width:6}.room:hover .ring{stroke:#ffffffb0}.room.on .ring{stroke:var(--pink)}.room:focus-visible .ring{stroke:var(--sea)}
 @media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.say{display:contents}.say .hh{padding-top:34px;order:0}.say>p{order:1;margin:0;font-size:17px}.bld{order:2;margin-top:10px}.panel{order:3;margin-block:0 34px;border-radius:0 0 26px 26px}.hero .in{gap:12px}.panel{margin-top:-12px}}
 </style>
-<header><div class="in"><a class="logo" href="#top">وش تاني</a>
+<div class="crew" id="crew" hidden><div class="in"><span>انت داخل بحساب الفريق</span><a href="admin/">لوحة الإدارة</a><a href="sup/">برنامج المشرف</a></div></div><header><div class="in"><a class="logo" href="#top">وش تاني</a>
 <nav aria-label="أقسام المنصة"><a href="#do">خدمة الدهان</a><a href="#work">للمكاتب</a><a href="#year">كل سنة</a><a href="#shop">الخامات</a><a href="#pros">للنقّاشين</a></nav>
 <div class="find"><input id="q" type="search" placeholder="دوّر على دهان، معجون، ثنر" aria-label="بحث في المنتجات"></div>
 <button class="cartb" id="cb" type="button">السلة <span id="cc">0</span></button></div></header>
@@ -328,6 +328,7 @@ $('yb').addEventListener('click',()=>addr('خطة 3 سنين',yp.map((a,i)=>a.le
 show();list();draw();
 
 WT.rpc('site_data',{},1).then(d=>{if(d.wa)WA=d.wa;if(d.regions?.length){RG=d.regions.map(r=>[r.n,r.p,r.id]);rgs();est()}if(d.approved)document.querySelector('.res small').textContent='تقدير شامل الخامات والمصنعية. السعر النهائي بعد المعاينة، ومكتوب في عقد.';if(d.reviews.length){$('rvl').innerHTML=d.reviews.map(r=>`<li><b>${r.stars} من 5</b><p>${E(r.body)}</p><p style="color:var(--soft)">${E(r.name)}${r.area?'، '+E(r.area):''}</p></li>`).join('');$('rv').hidden=false}}).catch(()=>{});
+$('crew').hidden=!WT.on;
 WT.fn('ai').then(d=>{$('ai').hidden=!d.ready}).catch(()=>{});
 let shot='',R2=null;const say=(t,h)=>{$('ar').innerHTML=`<p style="font-size:18px">${t}</p>${h||''}`};
 $('ap').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const cam=document.querySelector('.cam');let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{return say('الصورة دي ما فتحتش. جرّب صورة تانية.')}
