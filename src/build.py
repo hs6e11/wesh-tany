@@ -1,13 +1,11 @@
-import gzip,re,base64,hashlib
-old = open('index.html').read()
-fonts = re.findall(r'data:font/woff2;base64,[A-Za-z0-9+/=]+', old)[:4]
-page = gzip.open('src/plat.gz', 'rt', encoding='utf8').read()
-for n, d in zip(['rakkas-ar', 'rakkas-la', 'readex-ar', 'readex-la'], fonts):
-    page = page.replace(n + '.woff2', d)
-names = dict(l.split()[::1] for l in open('src/sums.txt') if l.strip())
-for x in re.findall(r'data:image/[a-z]+;base64,([A-Za-z0-9+/=]+)', open('brain.html').read()):
-    raw = base64.b64decode(x)
-    n = names.get(hashlib.sha256(raw).hexdigest())
-    if n:
-        open(n, 'wb').write(raw)
-open('index.html', 'w').write(page)
+import gzip, re, os, base64, subprocess
+os.makedirs('f', exist_ok=True)
+names = ['rakkas-ar', 'rakkas-la', 'readex-ar', 'readex-la']
+if not os.path.exists('f/readex-la.woff2'):
+    found = re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)', open('index.html').read())[:4]
+    for n, d in zip(names, found):
+        open('f/' + n + '.woff2', 'wb').write(base64.b64decode(d))
+for k, v in {'home': 'index.html', 'admin': 'admin/index.html', 'track': 't/index.html', 'sup': 'sup/index.html'}.items():
+    os.makedirs(os.path.dirname(v) or '.', exist_ok=True)
+    open(v, 'wb').write(gzip.open('src/' + k + '.gz').read())
+subprocess.run(['git', 'add', 'f', 'admin', 't', 'sup'], check=True)
