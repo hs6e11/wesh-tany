@@ -5,10 +5,10 @@ if not os.path.exists('f/readex-la.woff2'):
     found = re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)', open('index.html').read())[:4]
     for n, d in zip(names, found):
         open('f/' + n + '.woff2', 'wb').write(base64.b64decode(d))
-for k, v in {'home': 'index.html', 'admin': 'admin/index.html', 'track': 't/index.html', 'sup': 'sup/index.html'}.items():
+for k, v in {'home': 'index.html', 'admin': 'admin/index.html', 'track': 't/index.html', 'crew': 'p/index.html', 'sup': 'sup/index.html'}.items():
     os.makedirs(os.path.dirname(v) or '.', exist_ok=True)
     open(v, 'wb').write(gzip.open('src/' + k + '.gz').read())
 if os.path.exists('src/og.jpg'):
     open('og.jpg', 'wb').write(open('src/og.jpg', 'rb').read())
     subprocess.run(['git', 'add', 'og.jpg'], check=True)
-subprocess.run(['git', 'add', 'f', 'admin', 't', 'sup'], check=True)
+subprocess.run(['git', 'add', 'f', 'admin', 't', 'sup', 'p'], check=True)
