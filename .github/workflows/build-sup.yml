@@ -1,0 +1,19 @@
+name: build-sup
+on:
+  push:
+    paths: ['.github/workflows/build-sup.yml', 'sup/app.gz']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -c "import gzip,re;f=re.findall(r'data:font/woff2;base64,[A-Za-z0-9+/=]+',open('index.html').read());s=gzip.open('sup/app.gz','rt',encoding='utf8').read();[globals().update(s=s.replace(n+'.woff2',d)) for n,d in zip(['rakkas-ar','rakkas-la','readex-ar','readex-la'],f)];open('sup/index.html','w').write(s)"
+          echo "9f44d6f23ba2f6378bb528410e143b54254c001e21e9457d743920ed6c6784d6  sup/index.html" | sha256sum -c
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add sup/index.html
+          git diff --cached --quiet || git commit -m "Build supervisor app"
+          git push
