@@ -51,7 +51,7 @@ say:e=>({net:'مفيش نت دلوقتي. جرّب تاني.',auth:'ادخل ب�
 {
 const $=s=>document.querySelector(s),M=$('#m'),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=v=>{v=String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');const n=parseFloat(v);return isFinite(n)&&n>0?n:0},eg=n=>Math.round(n).toLocaleString('en-US'),L=s=>'\u2066'+s+'\u2069';
 const PK=['وش نضافة','وش تاني','وش الأفراح'],PR=['بلاستيك 107','بلاستيك 207','مودرن 1010','مودرن 9090','سوبر 5050','كلاسيك 8080','ريد لاين قطيفة','فاليو وان قطيفة','سنايبر','ليوباردو'],CO=['سليمة','شروخ بسيطة','شروخ كبيرة','رطوبة'],PL=['شقة كاملة','أوضة أو أكتر','فيلا أو بيت','مكتب أو شركة','محل','واجهة أو سلم عمارة'];
-const DEF={ok:false,ent:'',sup:'',wa:'',rep:'',first:40,second:40,valid:7,cover:10,reg:['الشيخ زايد و6 أكتوبر','التجمع والرحاب ومدينتي','مدينة نصر ومصر الجديدة','وسط البلد والدقي والمهندسين','إمبابة وبولاق وشبرا','العاشر من رمضان والشرقية'].map(n=>({n,p:[70,120,190]}))};
+const DEF={ok:false,ent:'',sup:'',wa:'',rep:'',first:40,second:40,valid:7,cover:10,reg:['زايد وأكتوبر','القاهرة الجديدة والعاصمة','مدينة نصر ومصر الجديدة','وسط البلد والنيل والمعادي','أحياء ولاد البلد','العبور وبدر والعاشر'].map(n=>({n,p:[70,120,190]}))};
 // storage: IndexedDB, memory fallback
 let db=null,mem={};const open=()=>new Promise(r=>{try{const q=indexedDB.open('wesh-sup',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r();q.onblocked=()=>r()}catch{r()}});
 const tx=(m,f)=>new Promise(r=>{if(!db)return r();const t=db.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>r(q.result);t.onerror=()=>r()});
