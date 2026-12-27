@@ -26,10 +26,9 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;padding:10p
 .find{flex:1;max-width:340px;margin-inline-start:auto}.find input{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:6px 20px}
 .cartb{min-height:46px;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:6px 20px;font-weight:600;white-space:nowrap}
 @media(max-width:900px){nav{display:none}}@media(max-width:620px){header .in{flex-wrap:wrap;gap:8px 14px;padding-block:10px}.find{order:3;flex:1 0 100%;max-width:none}.cartb{margin-inline-start:auto}}
-.hero{background:var(--sun);overflow:clip}
+.hero{background:var(--sky);overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:10px 44px;align-items:end}
-.say{padding-block:36px 48px;align-self:center}
-h1{font-size:clamp(54px,8vw,104px)}
+.say{padding-block:36px 48px;align-self:center;position:relative;z-index:1}
 .say>p{font-size:18px;max-width:30em;margin:16px 0 24px}
 .panel{background:#fff;border-radius:26px;padding:22px}
 .panel h2{font:600 18px/1.5 Readex,Tahoma,sans-serif}
@@ -43,18 +42,42 @@ h1{font-size:clamp(54px,8vw,104px)}
 .room{cursor:pointer;outline:none}.room .paint{transform-box:fill-box;transform-origin:right center}
 .room .paint.go{animation:roll .7s cubic-bezier(.6,.1,.3,1)}@keyframes roll{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .room .ring{fill:none;stroke:transparent;stroke-width:6}.room:hover .ring{stroke:#ffffffb0}.room.on .ring{stroke:var(--pink)}.room:focus-visible .ring{stroke:var(--sea)}
-@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.say{display:contents}.say h1{padding-top:26px;order:0}.say>p{order:1;margin:0;font-size:17px}.bld{order:2;margin-top:10px}.panel{order:3;margin-block:0 34px;border-radius:0 0 26px 26px}.hero .in{gap:12px}.panel{margin-top:-12px}}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.say{display:contents}.say .hh{padding-top:34px;order:0}.say>p{order:1;margin:0;font-size:17px}.bld{order:2;margin-top:10px}.panel{order:3;margin-block:0 34px;border-radius:0 0 26px 26px}.hero .in{gap:12px}.panel{margin-top:-12px}}
 </style>
 <header><div class="in"><a class="logo" href="#top">وش تاني</a>
 <nav aria-label="أقسام المنصة"><a href="#do">خدمة الدهان</a><a href="#work">للمكاتب</a><a href="#year">كل سنة</a><a href="#shop">الخامات</a><a href="#pros">للنقّاشين</a></nav>
 <div class="find"><input id="q" type="search" placeholder="دوّر على دهان، معجون، ثنر" aria-label="بحث في المنتجات"></div>
 <button class="cartb" id="cb" type="button">السلة <span id="cc">0</span></button></div></header>
 <main id="top">
+<style>
+.offers{background:var(--sun);padding-block:30px 56px}
+.offers .hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.offers h1{font-size:clamp(52px,7vw,92px);line-height:1.05}
+.offers .hd p{font-size:18px;margin-bottom:16px}.offers .hd .btn{font-size:20px;min-height:62px;padding-inline:40px}
+.of{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.of button{border:0;padding:0;text-align:right;background:var(--o);color:var(--t);border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+.of svg{width:100%;aspect-ratio:16/8.4;flex:none}.of .tx{padding:20px 24px 24px;display:flex;flex-direction:column;flex:1;gap:4px}
+.of b{font:400 clamp(30px,2.9vw,40px)/1.15 Rakkas,serif}.of .tx span{font-size:16px}
+.of i{font-style:normal;font-weight:600;align-self:flex-start;margin-top:auto;background:#fff;color:var(--ink);border-radius:999px;padding:8px 24px}
+.of button:hover i{background:var(--ink);color:#fff}
+.easy{list-style:none;counter-reset:e;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.easy li{counter-increment:e;display:flex;gap:12px;align-items:center;font-weight:600;font-size:18px;line-height:1.5}
+.easy li::before{content:counter(e);flex:none;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center}
+.fast{display:none}
+@media(max-width:860px){.offers{padding-block:18px 36px}.offers .hd{grid-template-columns:minmax(0,1fr);margin-bottom:18px}.offers h1{font-size:clamp(44px,13vw,64px)}.offers .hd p{font-size:16px;margin-bottom:0}.offers .hd .btn{display:none}
+.of{grid-template-columns:minmax(0,1fr);gap:12px}.of button{flex-direction:row;border-radius:26px;min-height:126px}.of svg{width:36%;aspect-ratio:auto;height:auto;align-self:stretch}.of .tx{padding:14px 16px 14px;gap:0}.of b{font-size:25px;line-height:1.3}.find{display:none}.of .tx span{font-size:14px;line-height:1.6}.of i{padding:4px 18px;margin-top:8px;font-size:15px}
+.easy{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
+.fast{display:flex;position:fixed;inset:auto 0 0;z-index:15;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 0 var(--ink)}.fast .btn{flex:1;font-size:18px}footer{padding-bottom:120px}}
+</style>
+<section class="offers"><div class="in"><div class="hd"><h1>ادهن بيتك وانت في بيتك</h1><div><p>اختار عرض، اكتب اسمك ورقمك، والباقي علينا.</p><button class="btn" type="button" data-book>احجز في دقيقة</button></div></div>
+<div class="of" id="of"></div>
+<ol class="easy" aria-label="الخطوات"><li>اختار العرض اللي يناسبك</li><li>ابعت لنا على واتساب</li><li>نعاين وندهن وتستلم</li></ol></div></section>
+<div class="fast"><button class="btn" type="button" data-book>احجز في دقيقة</button></div>
 <section class="hero"><div class="in">
-<div class="say"><h1>ادهن بيتك وانت في بيتك</h1>
-<p>دوس على أي أوضة واختار لونها. فريقنا يعاين ويدهن ويسلّمك البيت نضيف، أو خد الخامات وادهن بنفسك.</p>
+<div class="say"><h2 class="hh">جرّب اللون قبل ما تدهن</h2>
+<p>دوس على أي أوضة واختار لونها.</p>
 <div class="panel"><h2 id="rn">أوضة المعيشة</h2><div class="sw" id="sw" role="group" aria-label="ألوان الحيطة"></div>
-<div class="need"><p><b id="lit"></b><span id="why"></span></p></div><div class="two"><a class="btn" href="#do">ادهنوها لي</a><button class="btn o" id="addp" type="button">الخامات بس</button></div></div></div>
+<div class="need"><p><b id="lit"></b><span id="why"></span></p></div><div class="two"><button class="btn" id="dop" type="button">ادهنوها لي</button><button class="btn o" id="addp" type="button">الخامات بس</button></div></div></div>
 <svg class="bld" id="bld" viewBox="0 0 760 760" role="group" aria-label="عمارة فيها ست أوض، دوس على أوضة لتلوينها"></svg>
 </div></section>
 
@@ -103,7 +126,7 @@ h1{font-size:clamp(54px,8vw,104px)}
 <ol class="st" id="st"></ol></div>
 <form class="est" id="est"><div><h3>شقتك تتكلف كام؟</h3><label for="rg">منطقتك<select id="rg" style="width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:6px 14px;margin-top:6px"></select></label><label for="fl">مساحة الشقة: <span id="flv"></span><input id="fl" type="range" min="50" max="300" step="10" value="120"></label>
 <fieldset class="pk"><legend>اختار الوش</legend><label><input type="radio" name="pk" value="0"><b>وش نضافة</b>صنفرة خفيفة ووشّين. لحيطان حالتها كويسة.</label><label><input type="radio" name="pk" value="1" checked><b>وش تاني</b>علاج شروخ ومعجون ووشّين، ومشرف يتابع كل مرحلة.</label><label><input type="radio" name="pk" value="2"><b>وش الأفراح</b>تأسيس كامل، وحيطة ديكور، وتنضيف البيت، وضمان سنة على الشغل.</label></fieldset></div>
-<div class="res"><output id="pr" for="fl"></output><p id="dy"></p><small>تقدير تجريبي شامل الخامات والمصنعية. السعر النهائي بعد المعاينة، ومكتوب في عقد.</small><button class="btn" id="bk" type="button">احجز معاينة</button></div></form>
+<div class="res"><output id="pr" for="fl"></output><p id="ppm" style="font-weight:600"></p><p id="dy" style="margin-top:0"></p><small>تقدير تجريبي شامل الخامات والمصنعية. السعر النهائي بعد المعاينة، ومكتوب في عقد.</small><button class="btn" id="bk" type="button">احجز معاينة</button></div></form>
 </div></section>
 <style>
 .work{background:var(--ink);color:#fff;padding-block:80px}.work .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px 64px;align-items:center}
@@ -176,16 +199,15 @@ dialog{border:0;padding:0;width:min(460px,100%);height:100dvh;max-height:none;ma
 #ad form{padding:22px 24px 40px;height:100%;overflow:auto;display:grid;gap:14px;align-content:start}#ad header{background:none;position:static;padding:0;display:flex;justify-content:space-between;align-items:center}#ad h2{font-size:38px}
 #ad label{display:grid;gap:4px;font-weight:500}#ad input,#ad select,#ad textarea{width:100%;font:inherit;font-weight:400;min-height:48px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:8px 14px}
 #ad .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#ad .loc{background:var(--sky);border-radius:24px;padding:18px;display:grid;gap:10px}#ad .loc p,#ad .h{font-size:15px}#ad .loc a{color:var(--ink);font-weight:600}
-#ad .e{color:#a3173f;font-weight:500}#ad .done{display:grid;gap:14px}#ad .done div{border-top:2px solid var(--ink);padding-top:12px}#ad .done p{overflow-wrap:anywhere}#ad [hidden]{display:none!important}
+#ad .e{color:#a3173f;font-weight:500}#ad .done{display:grid;gap:14px}#ad .done div{border-top:2px solid var(--ink);padding-top:12px}#ad .done p{overflow-wrap:anywhere}#ad [hidden]{display:none!important}#ad summary{cursor:pointer;font-weight:600;min-height:44px;display:list-item;padding-block:8px}#ad details div{display:grid;gap:14px}
 </style>
 <dialog id="ad" aria-labelledby="adh"><form id="af" novalidate><header><h2 id="adh">احجز معاينة</h2><button class="x" id="ax" type="button" aria-label="اقفل الحجز">✕</button></header>
 <p class="h" id="ds"></p>
-<label class="v">المكان<select name="kind"><option>شقة كاملة</option><option>أوضة أو أكتر</option><option>فيلا أو بيت</option><option>مكتب أو شركة</option><option>محل</option><option>واجهة أو سلم عمارة</option></select></label>
 <label>اسمك<input name="nm" autocomplete="name"></label>
 <label>رقم الموبايل<input name="tel" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
 <div class="r2"><label>المحافظة<select name="gov"><option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الشرقية</option></select></label><label>المنطقة<input name="area" placeholder="مثلاً: إمبابة"></label></div>
-<div class="loc"><button class="btn k" id="gps" type="button">حدد مكاني على الخريطة</button><p id="gp" role="status">لو انت في المكان دلوقتي، دي أسهل طريقة.</p><label>أو اكتب العنوان بعلامة مميزة<input name="street" placeholder="الشارع والعمارة والدور، جنب إيه؟"></label><label>أو الصق لينك من خرائط جوجل<input name="map" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label></div>
-<label class="v">أنسب وقت<select name="when"><option>الصبح</option><option>بعد الضهر</option><option>بعد المغرب</option><option>الجمعة أو السبت</option></select></label>
+<div class="loc"><button class="btn k" id="gps" type="button">حدد مكاني على الخريطة</button><p id="gp" role="status">لو انت في المكان دلوقتي، دي أسهل طريقة.</p><label>أو اكتب العنوان بعلامة مميزة (اختياري)<input name="street" placeholder="الشارع والعمارة والدور، جنب إيه؟"></label></div>
+<details class="v" id="more"><summary>تفاصيل أكتر (اختياري)</summary><div><label>المكان<select name="kind"><option>نتفق على واتساب</option><option>شقة كاملة</option><option>أوضة أو أكتر</option><option>فيلا أو بيت</option><option>مكتب أو شركة</option><option>محل</option><option>واجهة أو سلم عمارة</option></select></label><label>أنسب وقت<select name="when"><option>أي وقت</option><option>الصبح</option><option>بعد الضهر</option><option>بعد المغرب</option><option>الجمعة أو السبت</option></select></label><label>لينك من خرائط جوجل<input name="map" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label></div></details>
 <p class="e" id="ae" role="alert"></p><button class="btn" type="submit">كمّل على واتساب</button><p class="h">هيفتح واتساب والرسالة جاهزة، وانت اللي بتبعتها. النقّاش ما يشوفش رقمك.</p></form></dialog>
 <dialog id="cart" aria-labelledby="ch"><div class="ct"><header><h2 id="ch">سلتك</h2><button class="x" id="cx" type="button" aria-label="اقفل السلة">✕</button></header><div class="ls" id="ls"></div><div class="sum"><p style="margin-bottom:12px">السعر والتوصيل نرد بيهم على واتساب قبل ما تدفع أي حاجة.</p><button class="btn" id="go" type="button">كمّل الطلب</button></div></div></dialog>
 <script>{
@@ -205,7 +227,7 @@ $('bld').innerHTML=`<circle cx="650" cy="84" r="50" fill="#fff3cd"/>
 <g fill="#35113a"><rect x="126" y="60" width="66" height="62" rx="8"/><path d="M134 122v16M184 122v16" stroke="#35113a" stroke-width="6"/></g><rect x="126" y="76" width="66" height="7" fill="#0b7f86"/>
 <g transform="translate(560 78)"><path d="M0 0a34 34 0 0 0 48 36z" fill="#fff"/><path d="M22 20L42 0" stroke="#35113a" stroke-width="4"/><path d="M24 34v24" stroke="#35113a" stroke-width="5"/></g>
 <path d="M236 74v62M470 74v62" stroke="#35113a" stroke-width="5"/><path d="M236 82q117 22 234 0" fill="none" stroke="#35113a" stroke-width="2.5"/><path d="M262 88h38v36h-38z" fill="#d92662"/><path d="M314 92h30l6 38h-42z" fill="#fff"/><path d="M364 93h42v24h-42z" fill="#0b7f86"/><path d="M420 90h28v40h-28z" fill="#fff"/>
-<rect x="64" y="132" width="624" height="530" fill="#fff7e2"/><rect x="50" y="122" width="652" height="18" rx="4" fill="#35113a"/><rect x="-1200" y="652" width="2004" height="108" fill="#35113a"/><rect x="-1200" y="652" width="2004" height="10" fill="#54205b"/>`+
+<rect x="64" y="132" width="624" height="530" fill="#fff7e2"/><rect x="50" y="122" width="652" height="18" rx="4" fill="#35113a"/><rect x="-1200" y="652" width="4000" height="108" fill="#35113a"/><rect x="-1200" y="652" width="4000" height="10" fill="#54205b"/>`+
 R.map((r,i)=>`<g class="room" data-i="${i}" tabindex="0" role="button" aria-label="${r.n}"><rect class="base" x="${r.x}" y="${r.y}" width="${W}" height="${H}" fill="${C[r.c][1]}"/><rect class="paint" x="${r.x}" y="${r.y}" width="${W}" height="${H}" fill="${C[r.c][1]}"/>${r.f}<rect class="ring" x="${r.x+3}" y="${r.y+3}" width="${W-6}" height="${H-6}"/></g>`).join('')+
 `<g transform="translate(24 566)"><path d="M0 34h56l-7 74H7z" fill="#fff"/><rect x="4" y="56" width="48" height="26" fill="#d92662"/><ellipse cx="28" cy="34" rx="28" ry="8" fill="#ffc531"/><path d="M2 34a26 30 0 0 1 52 0" fill="none" stroke="#35113a" stroke-width="3"/></g>`;
 $('sw').innerHTML=C.map((c,i)=>`<button type="button" data-c="${i}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');
@@ -234,13 +256,21 @@ $('ls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('cb').addEventListener('click',()=>$('cart').showModal());$('cx').addEventListener('click',()=>$('cart').close());$('cart').addEventListener('click',e=>{if(e.target===$('cart'))$('cart').close()});
 $('go').addEventListener('click',()=>{$('cart').close();addr('طلب خامات',cart.map(c=>`${c.n} × ${c.q}`).join('، '))});
 let why='',det='',pin='';const F=$('af').elements;
-const addr=(w,d='',kind)=>{why=w;det=d;$('adh').textContent=w;$('ds').textContent=d;$('af').querySelectorAll('.v').forEach(l=>l.hidden=w==='طلب خامات'||w==='نقّاش جديد');$('af').querySelector('.loc').hidden=w==='نقّاش جديد';if(kind)F.kind.value=kind;$('ae').textContent='';$('ad').showModal();$('af').scrollTop=0};
+const addr=(w,d='',kind)=>{why=w;det=d;$('adh').textContent=w;$('ds').textContent=d;$('af').querySelectorAll('.v').forEach(l=>l.hidden=w==='طلب خامات'||w==='نقّاش جديد');$('af').querySelector('.loc').hidden=w==='نقّاش جديد';F.kind.value=kind||(w==='خطة 3 سنين'?'شقة كاملة':'نتفق على واتساب');$('ae').textContent='';$('more').open=false;$('ad').showModal();$('af').scrollTop=0};
+const sc=(r,c)=>`<svg viewBox="${r.x} ${r.y} 276 156" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="${r.x-200}" y="${r.y-200}" width="700" height="${W+400}" fill="${c}"/>${r.f}</svg>`;
+const OF=[['أوضة واحدة؟ نيجي لها','ابدأ بأوضة، واختار لونها، ونسلّمها لك نضيفة.','احجز الأوضة','#d92662','#fff',sc(R[2],'#f6a55f'),'أوضة أو أكتر','عرض الأوضة الواحدة'],
+['بيتك كله على 3 سنين','كل سنة جزء، ونفكّرك قبل الميعاد بشهر.','احجز الخطة','#0b7f86','#fff',sc(R[1],'#ad95cf'),'شقة كاملة','عرض البيت على 3 سنين'],
+['مكتبك يتدهن وهو قافل','بالليل أو في الإجازة، وشغلك ما يقفش.','احجز لمكتبك','#35113a','#fff',sc(R[4],'#9cc9ec'),'مكتب أو شركة','عرض المكاتب']];
+$('of').innerHTML=OF.map((o,i)=>`<button type="button" data-o="${i}" style="--o:${o[3]};--t:${o[4]}">${o[5]}<span class="tx"><b>${o[0]}</b><span>${o[1]}</span><i>${o[2]}</i></span></button>`).join('');
+$('of').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const o=OF[b.dataset.o];addr('احجز معاينة',o[7],o[6])}});
+for(const b of document.querySelectorAll('[data-book]'))b.addEventListener('click',()=>addr('احجز معاينة'));
+$('dop').addEventListener('click',()=>{const r=R[cur];addr('احجز معاينة',`${r.n}، لون ${C[r.c][0]}`,'أوضة أو أكتر')});
 $('ab').addEventListener('click',()=>$('cart').showModal());$('ax').addEventListener('click',()=>$('ad').close());$('ad').addEventListener('click',e=>{if(e.target===$('ad'))$('ad').close()});
 $('wb').addEventListener('click',()=>addr('احجز معاينة','','مكتب أو شركة'));$('pb').addEventListener('click',()=>addr('نقّاش جديد'));
-const noGps=()=>{$('gp').textContent='مقدرناش نحدد مكانك. الصق لينك من خرائط جوجل، أو اكتب العنوان.'};
+const noGps=()=>{$('gp').textContent='مقدرناش نحدد مكانك. اكتب العنوان بعلامة مميزة.'};
 $('gps').addEventListener('click',()=>{if(!navigator.geolocation)return noGps();$('gp').textContent='بنحدد مكانك...';navigator.geolocation.getCurrentPosition(p=>{pin=`https://www.google.com/maps?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;F.map.value=pin;$('gp').innerHTML=`اتحدد بدقة حوالي ${Math.round(p.coords.accuracy)} متر. <a href="${pin}" target="_blank" rel="noopener">اتأكد على الخريطة</a>`},noGps,{enableHighAccuracy:true,timeout:12000})});
 const okMap=v=>{try{const u=new URL(v);return u.protocol==='https:'&&(/^(maps\.app\.goo\.gl|goo\.gl|maps\.google\.com)$/.test(u.hostname)||/^(www\.)?google\.[a-z.]{2,6}$/.test(u.hostname)&&u.pathname.startsWith('/maps'))}catch{return false}};
-$('af').addEventListener('submit',e=>{e.preventDefault();const v=k=>F[k].value.trim(),bad=(k,m)=>{$('ae').textContent=m;F[k].focus()},job=why==='نقّاش جديد',mat=why==='طلب خامات';
+$('af').addEventListener('submit',e=>{e.preventDefault();const v=k=>F[k].value.trim(),bad=(k,m)=>{$('ae').textContent=m;if(k==='map')$('more').open=true;F[k].focus()},job=why==='نقّاش جديد',mat=why==='طلب خامات';
 if(!v('nm'))return bad('nm','اكتب اسمك.');const tel=v('tel').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s-]/g,'').replace(/^(\+|00)20/,'0');if(!/^01[0125]\d{8}$/.test(tel))return bad('tel','رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01.');
 if(!v('area'))return bad('area','اكتب المنطقة.');if(!job&&v('map')&&!okMap(v('map')))return bad('map','اللينك ده مش من خرائط جوجل. امسحه أو الصق لينك تاني.');$('ae').textContent='';
 const m=['وش تاني: '+why,!job&&!mat&&'المكان: '+v('kind'),det&&'التفاصيل: '+det,'الاسم: '+v('nm'),'الموبايل: '+tel,'المنطقة: '+v('area')+'، '+v('gov'),!job&&v('street')&&'العنوان: '+v('street'),!job&&v('map')&&'الخريطة: '+v('map'),!job&&!mat&&'أنسب وقت: '+v('when')].filter(Boolean).join('\n');window.__m=m;window.open(wa(m),'_blank','noopener')});
@@ -258,8 +288,8 @@ const T=[['المعاينة','المشرف يقيس المساحة والرطو�
 $('st').innerHTML=T.map((s,i)=>`<li><button type="button" data-i="${i}"><b>${s[0]}</b><span>${s[1]}</span></button></li>`).join('');
 const stage=i=>{document.querySelectorAll('.st button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i));document.querySelectorAll('.job g[data-s]').forEach(g=>g.classList.toggle('v',V[i].includes(g.dataset.s)))};
 $('st').addEventListener('click',e=>{const b=e.target.closest('button');if(b)stage(+b.dataset.i)});stage(3);
-const RG=['الشيخ زايد و6 أكتوبر','التجمع والرحاب ومدينتي','مدينة نصر ومصر الجديدة','وسط البلد والدقي والمهندسين','إمبابة وبولاق وشبرا','العاشر من رمضان والشرقية'].map(n=>[n,[70,120,190]]);$('rg').innerHTML=RG.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
-const est=()=>{const f=+$('fl').value,k=+$('est').elements.pk.value,m=f*2.9*RG[$('rg').value][1][k],d=Math.ceil(f/120*[5,8,13][k]);$('flv').textContent=f+' متر';$('pr').textContent=Math.round(m*.9/1000)+' إلى '+Math.round(m*1.1/1000)+' ألف ج';$('dy').textContent=`حوالي ${d} ${d<11&&d>2?'أيام':'يوم'} شغل، من أول التغطية للتسليم.`;$('bk').textContent='احجز معاينة'};
+const RG=['الشيخ زايد و6 أكتوبر','التجمع والرحاب ومدينتي','مدينة نصر ومصر الجديدة','وسط البلد والدقي والمهندسين','إمبابة وبولاق وشبرا','العاشر من رمضان والشرقية'].map((n,i)=>[n,[[85,145,230],[90,150,240],[75,130,205],[70,125,200],[60,105,165],[55,100,160]][i]]);$('rg').innerHTML=RG.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
+const est=()=>{const f=+$('fl').value,k=+$('est').elements.pk.value,m=f*2.9*RG[$('rg').value][1][k],d=Math.ceil(f/120*[5,8,13][k]);$('flv').textContent=f+' متر';$('pr').textContent=Math.round(m*.9/1000)+' إلى '+Math.round(m*1.1/1000)+' ألف ج';$('ppm').textContent=`سعر المتر في منطقتك: ${RG[$('rg').value][1][k]} ج`;$('dy').textContent=`حوالي ${d} ${d<11&&d>2?'أيام':'يوم'} شغل، من أول التغطية للتسليم.`;$('bk').textContent='احجز معاينة'};
 $('est').addEventListener('input',est);$('est').addEventListener('submit',e=>e.preventDefault());$('bk').addEventListener('click',()=>addr('احجز معاينة',`${RG[$('rg').value][0]}، شقة ${$('fl').value} متر، باقة ${['وش نضافة','وش تاني','وش الأفراح'][+$('est').elements.pk.value]}`,'شقة كاملة'));est();
 const Y=['المعيشة والمدخل','أوض النوم','المطبخ والحمام','أوضة الأطفال','البلكونة'],yp=[[0],[1,3],[2,4]];
 const yr=()=>{$('yr').innerHTML=yp.map((a,i)=>`<fieldset style="--y:${['var(--sun)','#f2bfc0','var(--sky)'][i]}"><legend>${['السنة دي','السنة الجاية','اللي بعدها'][i]}</legend><div>${Y.map((n,k)=>`<button type="button" data-y="${i}" data-k="${k}" aria-pressed="${a.includes(k)}">${n}</button>`).join('')}</div></fieldset>`).join('');$('yp').textContent=yp[0].length?'البداية: '+yp[0].map(k=>Y[k]).join('، ')+'.':'اختار تبدأ بإيه السنة دي.'};
